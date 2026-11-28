@@ -1,3 +1,6 @@
+Architecure:
+<img width="1376" height="768" alt="Architecture" src="https://github.com/user-attachments/assets/aa1e2ca7-720a-4cdd-acaf-959365891e86" />
+
 Complete description for the design architecture:
 
 1. Edge, DNS, and Edge Security Layer
