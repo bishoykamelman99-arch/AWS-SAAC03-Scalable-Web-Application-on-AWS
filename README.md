@@ -21,12 +21,12 @@ o	NACLs (Stateless): Provide a subnet-level security boundary across public, pri
 •	Application Load Balancer (ALB): Operates at Layer 7 (HTTP/HTTPS) across AZ A and AZ B, inspecting host/path rules and routing dynamic requests (browsing, cart updates, checkout) to healthy EC2 targets. Target group health checks continuously verify application responsiveness and pull unhealthy instances out of rotation.
 •	Launch Template & Auto Scaling Group (ASG): The Launch Template defines the AMI, instance type, EBS root/data volume settings, IAM instance profile, and Security Group. During a flash sale, an ASG target tracking policy (e.g., targeting ~50–60% average CPU utilization or request count per target) automatically launches new EC2 instances across both AZs to absorb peak checkout load and scales back in once traffic normalizes.
 
-4. Data, Encryption, and Bastion-Free Operations Layer
+5. Data, Encryption, and Bastion-Free Operations Layer
 •	Amazon RDS Multi-AZ (MySQL / PostgreSQL): Provisions a Primary DB instance in one AZ and a Synchronous Standby replica in the second AZ. Every write is synchronously replicated to the standby before commit, enabling automated failover to the standby instance with minimal disruption if an AZ or primary node fails.
 •	AWS KMS: Centralizes encryption key management and access policies for encrypting EBS volumes, RDS storage/snapshots, and other supported data stores at rest.
 •	AWS Systems Manager (Session Manager): Enables administrators and developers to open interactive shell sessions to private EC2 instances via the AWS Console or CLI using IAM permissions and the SSM Agent. This eliminates the need for a bastion host, public IP addresses on EC2 instances, or inbound SSH (22) / RDP (3389) ports.
 
-5. Monitoring and Alerting Layer
+6. Monitoring and Alerting Layer
 •	Amazon CloudWatch: Aggregates metrics and logs from the ALB (request count, target response time, 4XX/5XX errors), ASG & EC2 (CPU utilization, group capacity, status checks), and RDS (CPU, freeable memory, read/write latency, database connections) onto a unified CloudWatch Dashboard.
 •	CloudWatch Alarms & Amazon SNS: Threshold alarms (such as elevated ALB 5XX errors, sustained high CPU/latency, or RDS failover/storage warnings) publish notifications to an Amazon SNS topic, which delivers alerts via email, SMS, or webhook to the on-call team for rapid response.
 
